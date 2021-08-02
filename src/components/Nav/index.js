@@ -1,55 +1,24 @@
-import React, { useEffect } from 'react';
-import logo from '../../assets/images/main-logo.png';
-// import { capitalizeFirstLetter } from '../../utils/helpers';
+import React from 'react';
 
 function Nav(props) {
-    const {
-        categories = [],
-        setCurrentCategory,
-        contactSelected,
-        currentCategory,
-        setContactSelected,
-    } = props;
-
-    useEffect(() => {
-        document.title = currentCategory.name;
-    }, [currentCategory]);
+    const tabs = ['About', 'Projects', 'Work', 'Contact'];
 
     return (
-        <header>
-            <h2 className="nav-bar">
-                <a data-testid="link" href="/">
-                    <img src={logo} alt="logo" className="site-logo" />
-                </a>
-                <nav>
-                    <ul className="flex-row">
-                        <li className="mx-2">
-                            <a href="#about" onClick={() => setContactSelected(false)}>
-                                About Me
-                            </a>
-                        </li>
-                        <li className={`mx-2 ${contactSelected && 'navActive'}`}>
-                            <span onClick={() => setContactSelected(true)}>Contact</span>
-                        </li>
-                        {categories.map((category) => (
-                            <li
-                                className={`mx-1 ${currentCategory.name === category.name && !contactSelected && 'navActive'
-                                    }`}
-                                key={category.name}
-                            >
-                                <span 
-                                    onClick={() => {
-                                        setCurrentCategory(category);
-                                        setContactSelected(false);
-                                    }}
-                                >
-                                </span>
-                            </li>
-                        ))}
-                    </ul>
-                </nav>
-            </h2>
-        </header>
+        <ul className="nav nav-tabs">
+            {tabs.map(tab => (
+                <li className="nav-item" key={tab}>
+                    <a
+                        href={'#' + tab.toLowerCase()}
+                        onClick={() => props.handlePageChange(tab)}
+                        className={
+                            props.currentPage === tab ? 'nav-link active' : 'nav-link'
+                        }
+                    >
+                        {tab}
+                    </a>
+                </li>
+            ))}
+        </ul>
     );
 }
 
