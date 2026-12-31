@@ -43,6 +43,15 @@ const steps = [
   },
 ];
 
+const features = [
+  { title: 'Formatted notes', text: 'Headings, lists, bold, italic and links. Markdown works as you type.' },
+  { title: 'Linked notes', text: 'Type @ to link one note to another.' },
+  { title: 'Dark mode', text: 'Pick dark gray or pure black.' },
+  { title: 'Easy to share', text: 'Send a note, or the whole week, as one Markdown file.' },
+  { title: 'Haptics', text: 'Feel a light tap when you finish a task.' },
+  { title: 'Your own list', text: 'Choose which Reminders list gets your new tasks.' },
+];
+
 function CogniFlow() {
   const [active, setActive] = useState(0);
   const list = useRef(null);
@@ -82,10 +91,9 @@ function CogniFlow() {
         </div>
 
         <div className="feature">
-          <h3 className="reveal">Quick to sync</h3>
+          <h3 className="reveal">Now on iPad, too</h3>
           <p className="reveal">
-            Write on your iPhone and pick it up on your iPad. In my tests with both apps open, most
-            changes arrived within 3 seconds.
+            Your week sits beside your notes. iCloud keeps both devices in sync.
           </p>
           <img
             className="tablet reveal"
@@ -95,6 +103,18 @@ function CogniFlow() {
             loading="lazy"
             alt="CogniFlow on an iPad: the week and its priorities on the left, the note of a design review on the right"
           />
+        </div>
+
+        <div className="feature">
+          <h3 className="reveal">Also new</h3>
+          <ul className="feature-list">
+            {features.map(({ title, text }) => (
+              <li key={title} className="reveal">
+                <h4>{title}</h4>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div className="feature">

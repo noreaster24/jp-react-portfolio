@@ -37,6 +37,7 @@ body {
 h1,
 h2,
 h3,
+h4,
 p,
 ul {
   margin: 0;
@@ -359,7 +360,7 @@ section[id] {
 }
 
 .step p,
-.feature p {
+.feature > p {
   max-width: 24em;
   font-size: 21px;
   line-height: 1.5;
@@ -399,6 +400,31 @@ section[id] {
   margin-top: var(--space-3);
   border-radius: 2.2% / 3.2%;
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+}
+
+.feature-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: var(--space-2);
+  width: 100%;
+  margin-top: var(--space-3);
+  text-align: left;
+}
+
+.feature-list li {
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.feature-list h4 {
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.feature-list p {
+  margin-top: var(--space-1);
 }
 
 .android-phones {
