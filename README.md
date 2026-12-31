@@ -2,7 +2,7 @@
 
 My personal site, built with React and Vite. It follows my Organic Minimalism design system.
 
-Domain: www.joeporrazzojr.com
+Domain: porrazzo.io
 
 ## Run it
 
