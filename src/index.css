@@ -351,13 +351,15 @@ section[id] {
   opacity: 1;
 }
 
-.step h3 {
+.step h3,
+.feature h3 {
   font-size: clamp(32px, 4.4vw, 52px);
   font-weight: 700;
   line-height: 1.1;
 }
 
-.step p {
+.step p,
+.feature p {
   max-width: 24em;
   font-size: 21px;
   line-height: 1.5;
@@ -365,7 +367,7 @@ section[id] {
 
 .phone {
   grid-column: 2;
-  grid-row: 1 / 5;
+  grid-row: 1 / 6;
   position: sticky;
   top: calc(50svh - min(340px, 41svh));
   width: auto;
@@ -381,6 +383,43 @@ section[id] {
 .step.active .phone {
   opacity: 1;
   transform: none;
+}
+
+.feature {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  padding-block: calc(2 * var(--space-4));
+  text-align: center;
+}
+
+.tablet {
+  width: 100%;
+  height: auto;
+  margin-top: var(--space-3);
+  border-radius: 2.2% / 3.2%;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+}
+
+.android-phones {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin-top: var(--space-3);
+}
+
+.android-phones img {
+  width: min(38%, 300px);
+  height: auto;
+  border-radius: 8.7% / 3.9%;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+}
+
+.android-phones img:nth-child(2) {
+  z-index: 1;
+  width: min(46%, 340px);
+  margin-inline: -7%;
 }
 
 .night .meta {
@@ -566,6 +605,11 @@ h2 + .lead {
       animation: rise linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 100%;
+    }
+
+    .tablet,
+    .android-phones {
+      animation-range: entry 0% entry 45%;
     }
 
     @media (max-width: 760px) {
