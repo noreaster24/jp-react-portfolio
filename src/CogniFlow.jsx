@@ -5,7 +5,6 @@ import priorities from './images/cogniflow-priorities.webp';
 import meeting from './images/cogniflow-meeting.webp';
 import week from './images/cogniflow-week.webp';
 import tasks from './images/cogniflow-tasks.webp';
-import ipad from './images/cogniflow-ipad.webp';
 import androidCoral from './images/cogniflow-android-coral.webp';
 import androidGreen from './images/cogniflow-android-green.webp';
 import androidViolet from './images/cogniflow-android-violet.webp';
@@ -73,7 +72,7 @@ function CogniFlow() {
       <div className="wrap">
         <div className="app-title reveal">
           <img src={icon} width="96" height="96" alt="" />
-          <p>iPhone and iPad app, in development</p>
+          <p>iPhone app, in development</p>
           <h2>CogniFlow</h2>
           <p className="lead">See your next meeting, with its notes and tasks attached.</p>
         </div>
@@ -85,24 +84,9 @@ function CogniFlow() {
                 <h3>{title}</h3>
                 <p>{text}</p>
               </div>
-              <img className="phone" src={image} width="402" height="874" alt={alt} />
+              <img className="phone" src={image} width="800" height="1647" alt={alt} />
             </article>
           ))}
-        </div>
-
-        <div className="feature">
-          <h3 className="reveal">Now on iPad, too</h3>
-          <p className="reveal">
-            Your week sits beside your notes. iCloud keeps both devices in sync.
-          </p>
-          <img
-            className="tablet reveal"
-            src={ipad}
-            width="1800"
-            height="1241"
-            loading="lazy"
-            alt="CogniFlow on an iPad: the week and its priorities on the left, the note of a design review on the right"
-          />
         </div>
 
         <div className="feature">
@@ -124,14 +108,14 @@ function CogniFlow() {
             Same ring, same week, redrawn for Android. The colors come from your wallpaper.
           </p>
           <div className="android-phones reveal">
-            <img src={androidCoral} width="640" height="1421" loading="lazy" alt="CogniFlow for Android in coral" />
-            <img src={androidGreen} width="640" height="1421" loading="lazy" alt="CogniFlow for Android in green" />
-            <img src={androidViolet} width="640" height="1421" loading="lazy" alt="CogniFlow for Android in violet" />
+            <img src={androidCoral} width="680" height="1425" loading="lazy" alt="CogniFlow in coral on a Pixel 11 Pro" />
+            <img src={androidGreen} width="680" height="1425" loading="lazy" alt="CogniFlow in green on a Pixel 11 Pro" />
+            <img src={androidViolet} width="680" height="1425" loading="lazy" alt="CogniFlow in violet on a Pixel 11 Pro" />
           </div>
         </div>
 
         <p className="meta">
-          The iPhone and iPad app is built in SwiftUI. Not in the App Store or on Google Play yet. Screens are
+          The iPhone app is built in SwiftUI. Not in the App Store or on Google Play yet. Screens are
           designs with sample data.
         </p>
       </div>

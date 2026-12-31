@@ -374,7 +374,7 @@ section[id] {
   width: auto;
   height: min(680px, 82svh);
   margin-block: calc(45svh - min(340px, 41svh));
-  border-radius: 44px;
+  border-radius: 17.8% / 8.65%;
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
   opacity: 0;
   transform: translateY(40px) scale(0.94);
@@ -392,14 +392,6 @@ section[id] {
   gap: var(--space-2);
   padding-block: calc(2 * var(--space-4));
   text-align: center;
-}
-
-.tablet {
-  width: 100%;
-  height: auto;
-  margin-top: var(--space-3);
-  border-radius: 2.2% / 3.2%;
-  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
 }
 
 .feature-list {
@@ -438,7 +430,7 @@ section[id] {
 .android-phones img {
   width: min(38%, 300px);
   height: auto;
-  border-radius: 8.7% / 3.9%;
+  border-radius: 15.5% / 7.4%;
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
 }
 
@@ -633,7 +625,6 @@ h2 + .lead {
       animation-range: entry 0% entry 100%;
     }
 
-    .tablet,
     .android-phones {
       animation-range: entry 0% entry 45%;
     }

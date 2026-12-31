@@ -4,7 +4,7 @@ import Wave from './Wave';
 import { projects } from './projects';
 import memoji from './images/memoji.webp';
 
-const email = 'josephporrazzo@gmail.com';
+const email = 'joe@porrazzo.io';
 
 function App() {
   return (
@@ -26,8 +26,8 @@ function App() {
               <p className="lead">I manage products by day and build my own on the side.</p>
               <p>
                 My focus is new product development, and I'm always looking to learn new
-                technologies. Right now, I'm building CogniFlow, an app for iPhone and iPad, with an
-                Android version on the way.
+                technologies. Right now, I'm building CogniFlow, an iPhone app with an Android
+                version on the way.
               </p>
               <a className="button" href="#cogniflow">See CogniFlow</a>
             </div>
