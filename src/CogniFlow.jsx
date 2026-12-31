@@ -68,7 +68,7 @@ function CogniFlow() {
   }, []);
 
   return (
-    <section id="cogniflow" className="night">
+    <section id="cogniflow" className="blue">
       <div className="wrap">
         <div className="app-title reveal">
           <img src={icon} width="96" height="96" alt="" />

@@ -39,7 +39,7 @@ function App() {
           <Wave className="wave-page" />
         </section>
 
-        <Wave className="wave-night" />
+        <Wave className="wave-blue" />
         <CogniFlow />
         <Wave className="wave-dawn" />
 
