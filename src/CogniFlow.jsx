@@ -1,35 +1,54 @@
 import { useEffect, useRef, useState } from 'react';
 import icon from './images/cogniflow-icon.webp';
 import today from './images/cogniflow-today.webp';
-import notes from './images/cogniflow-notes.webp';
-import ask from './images/cogniflow-ask.webp';
+import priorities from './images/cogniflow-priorities.webp';
+import meeting from './images/cogniflow-meeting.webp';
+import week from './images/cogniflow-week.webp';
 import tasks from './images/cogniflow-tasks.webp';
+import androidCoral from './images/cogniflow-android-coral.webp';
+import androidGreen from './images/cogniflow-android-green.webp';
+import androidViolet from './images/cogniflow-android-violet.webp';
 
 const steps = [
   {
     title: 'One glance',
-    text: 'A ring counts down to your next event. The rest of the day sits below it.',
+    text: 'A ring counts down to your next event. Your week rides the wave below it.',
     image: today,
-    alt: 'Today screen: a blue ring shows 12 minutes until a budget check-in, with later events below',
+    alt: 'Today screen: a blue ring shows 12 minutes until a design review, with the days of the week on a wave and three priorities below',
   },
   {
-    title: 'Notes where you need them',
-    text: 'Write before, during and after a meeting. The note stays attached to it, so you never hunt for it.',
-    image: notes,
-    alt: 'Meeting screen: notes sorted under Before, During and After',
+    title: 'Three priorities',
+    text: 'Pick up to three goals for the week. Your tasks line up behind them.',
+    image: priorities,
+    alt: 'Today screen: the priority "Have the demo ready" is unfolded and shows its three tasks',
   },
   {
     title: 'Tasks that ask first',
-    text: 'CogniFlow spots a task in your notes and offers to add it. You decide.',
-    image: ask,
-    alt: 'Writing screen: next to the line "Send Morgan the totals" is a small Add task button',
+    text: 'Each meeting has its own note. CogniFlow spots a task in it and offers to add it. You decide.',
+    image: meeting,
+    alt: 'Meeting note: next to the line "Ask Noor for the numbers" is a small Add task button',
+  },
+  {
+    title: 'The whole week',
+    text: 'One tap turns the wave upright and shows every day on a single screen.',
+    image: week,
+    alt: 'Week screen: priorities at the top, then the events of each day from Monday to the weekend',
   },
   {
     title: "Works with Apple's apps",
     text: 'It uses the calendars already on your iPhone and syncs tasks with Reminders.',
     image: tasks,
-    alt: 'Tasks screen: eight open tasks, grouped by deadline',
+    alt: 'Tasks screen: five open tasks, grouped by deadline',
   },
+];
+
+const features = [
+  { title: 'Formatted notes', text: 'Headings, lists, bold, italic and links. Markdown works as you type.' },
+  { title: 'Linked notes', text: 'Type @ to link one note to another.' },
+  { title: 'Dark mode', text: 'Pick dark gray or pure black.' },
+  { title: 'Easy to share', text: 'Send a note, or the whole week, as one Markdown file.' },
+  { title: 'Haptics', text: 'Feel a light tap when you finish a task.' },
+  { title: 'Your own list', text: 'Choose which Reminders list gets your new tasks.' },
 ];
 
 function CogniFlow() {
@@ -49,7 +68,7 @@ function CogniFlow() {
   }, []);
 
   return (
-    <section id="cogniflow" className="night">
+    <section id="cogniflow" className="blue">
       <div className="wrap">
         <div className="app-title reveal">
           <img src={icon} width="96" height="96" alt="" />
@@ -65,12 +84,40 @@ function CogniFlow() {
                 <h3>{title}</h3>
                 <p>{text}</p>
               </div>
-              <img className="phone" src={image} width="402" height="874" alt={alt} />
+              <img className="phone" src={image} width="800" height="1647" alt={alt} />
             </article>
           ))}
         </div>
 
-        <p className="meta">Built in SwiftUI. Not on the App Store yet. Screens are designs with sample data.</p>
+        <div className="feature">
+          <h3 className="reveal">Also new</h3>
+          <ul className="feature-list">
+            {features.map(({ title, text }) => (
+              <li key={title} className="reveal">
+                <h4>{title}</h4>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="feature">
+          <p className="reveal">In development</p>
+          <h3 className="reveal">Next up: Android</h3>
+          <p className="reveal">
+            Same ring, same week, redrawn for Android. The colors come from your wallpaper.
+          </p>
+          <div className="android-phones reveal">
+            <img src={androidCoral} width="680" height="1425" loading="lazy" alt="CogniFlow in coral on a Pixel 11 Pro" />
+            <img src={androidGreen} width="680" height="1425" loading="lazy" alt="CogniFlow in green on a Pixel 11 Pro" />
+            <img src={androidViolet} width="680" height="1425" loading="lazy" alt="CogniFlow in violet on a Pixel 11 Pro" />
+          </div>
+        </div>
+
+        <p className="meta">
+          The iPhone app is built in SwiftUI. Not in the App Store or on Google Play yet. Screens are
+          designs with sample data.
+        </p>
       </div>
     </section>
   );
